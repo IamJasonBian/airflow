@@ -15,46 +15,48 @@ must still be performed manually:
 git fetch upstream main && git merge upstream/main
 ```
 
+
+# Fork status: IamJasonBian/airflow
+
+*Last updated: 2026-12-15 (automated)*
+
+## Sync status
+
+- **Fork `main`:** `ac081324` ("Merge branch 'apache:main' into main", 2026-10-21).
+  The branch `claude/vibrant-thompson-gqof6x` matches it exactly (0 behind, 0 ahead
+  before this commit).
+- **Upstream `apache/airflow` `main`:** `3503c437e` (2026-12-15). Fork `main` last
+  merged upstream at `30d76632` (2026-10-20), so it is **1,719 commits behind**
+  upstream. Its only content not in upstream is this file and a 90-line addition to
+  `contributing-docs/05_pull_requests.rst`.
+
+This run did not merge upstream into the branch. Doing so would put 1,719 unrelated
+commits into a status PR. To bring the fork current, run from a local clone:
+
+```bash
+git fetch upstream main && git checkout main && git merge upstream/main && git push origin main
+```
+
 ## Open issues
 
-**0** — no open issues on this fork.
+**0.** GitHub Issues is disabled on this fork (`has_issues: false`). The repository's
+`open_issues_count` of 5 counts only the open pull requests below.
 
 ## Open PRs
 
-| # | Title | Branch | Base | Status |
-|---|-------|--------|------|--------|
-| [#44](https://github.com/IamJasonBian/airflow/pull/44) | Fix fork CI failures in K8s tests and e2e PROD image tests | `claude/ci-failures-resolution-u1vwvt` | `fix/airflowctl-taskinstances-integration-test` | draft — targets #26, needs that PR's base to move first |
+All five are earlier runs of this same scheduled task. Each changes only
+`dev/issue-summary.md` and none has been merged. This PR supersedes all of them.
 
-## Notes — the recurring "PR pileup" problem, now cleaned up
+| # | Title | Opened |
+|---|-------|--------|
+| [#56](https://github.com/IamJasonBian/airflow/pull/56) | Update fork status: synced with main, 0 open issues (2026-12-14) | 2026-12-14 |
+| [#55](https://github.com/IamJasonBian/airflow/pull/55) | Update fork status: synced with main, 0 open issues (2026-11-18) | 2026-11-18 |
+| [#54](https://github.com/IamJasonBian/airflow/pull/54) | Update fork status: synced with main, 0 open issues (2026-11-14) | 2026-11-14 |
+| [#53](https://github.com/IamJasonBian/airflow/pull/53) | Update fork status: synced with main, 0 open issues | 2026-11-11 |
+| [#52](https://github.com/IamJasonBian/airflow/pull/52) | Update fork status: synced with main, 0 open issues/PRs | 2026-09-28 |
 
-This is at least the **eighth** PR proposing `dev/issue-summary.md` for this recurring
-scheduled task (`#43` → `#45` → `#46` → `#47` → `#48` → `#49` → `#50` → this one). The
-root cause, first documented in `#48`, is unchanged: each scheduled run is assigned a
-brand-new `claude/vibrant-thompson-*` branch it has no prior history with, and the
-session's git branch policy for this task requires developing and pushing only on that
-assigned branch — so a session cannot push a follow-up commit onto a previous run's
-branch even when one exists, and instead opens a new PR each time.
+## Note on this scheduled task
 
-`#48` and `#49` recommended closing prior superseded duplicates, but nobody had acted
-on it since `#49` — `#48`, `#49`, and `#50` were all still open with no code beyond
-this one status file. This run closed all three as superseded by this PR, since they
-carried no code changes.
-
-**This does not fix the underlying problem** — the next scheduled run will land on
-another fresh branch and, per the same hard-coded instructions, will still open a new
-PR rather than update this one, unless one of the following changes:
-
-1. Reconfigure the recurring schedule so each run is assigned the **same** fixed
-   branch (e.g. `dev/fork-status`) instead of a fresh `claude/vibrant-thompson-*`
-   branch every time, so future runs can push follow-up commits to one long-lived PR.
-2. Or retire this recurring task if a periodic sync/issue-summary snapshot isn't
-   actually useful — the fork has had 0 open issues on every run so far.
-
-## Recurring blocker (from `#48`/`#49`/`#50`, still applicable)
-
-Every `airflowctl` feature PR (`#27`–`#31`, if still open) was blocked on regenerating
-help artifacts (`airflow-ctl/docs/images/command_hashes.txt`, `output_main.svg`, etc.)
-via `prek run capture-airflowctl-help`, which requires the Breeze/Docker CI image and
-has not run successfully in any automated session. Not re-verified in this run since
-GitHub Issues, not those specific PRs, was this run's scope — check those PRs directly
-for current status.
+Each run gets a new `claude/vibrant-thompson-*` branch (46 now exist on the remote),
+so every run opens another draft PR. To stop the pileup, close #52–#56, then either
+point the task at one fixed branch or retire it.
